@@ -1,16 +1,24 @@
-# Node Base Image
-FROM node:12.2.0-alpine
+# base image of node js
+FROM node:current-alpine3.23
 
-#Working Directry
-WORKDIR /node
+# Working directory of the container
+WORKDIR /app
 
-#Copy the Code
+# Copy all the packages into the current directory
+COPY package*.json ./
+
+# Install the packages
+RUN npm install
+
+# Copy the source code
 COPY . .
 
-#Install the dependecies
-RUN npm install
-RUN npm run test
+# Run the test suite
+run npm test
+
+# expose the port of node js application
 EXPOSE 8000
 
-#Run the code
+# run this command to run the nodejs application
 CMD ["node","app.js"]
+
